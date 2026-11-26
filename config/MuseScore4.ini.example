@@ -1,0 +1,26 @@
+# Reference MuseScore Studio 4 configuration snippet (Windows only)
+#
+# File location on Windows:
+#   %APPDATA%\MuseScore\MuseScore4.ini
+#
+# IMPORTANT:
+#   1. Close MuseScore Studio completely before editing MuseScore4.ini
+#      (MuseScore overwrites the file on exit).
+#   2. Do NOT replace your entire MuseScore4.ini with this file — doing so
+#      will wipe your audio device settings, recent paths, and cloud clientId.
+#      Merge only the keys below into your existing file.
+#   3. Replace <PATH_TO_STYLES_DIR> with the forward-slash path to where you
+#      copied style.mss, e.g.:
+#      C:/Users/<YourUsername>/Documents/MuseScore4/Styles
+
+[ui]
+application\currentThemeCode=dark
+# Paper color #f8f4e8 (warm off-white) encoded as a Qt QColor QVariant
+canvas\foreground\color=@Variant(\0\0\0\x43\x1\xff\xff\xf8\xf8\xf4\xf4\xe8\xe8\0\0)
+
+[playback]
+profiles\defaultProfileName=MuseSounds
+
+[engraving]
+style\defaultStyleFile=<PATH_TO_STYLES_DIR>/style.mss
+style\partStyleFile=<PATH_TO_STYLES_DIR>/style.mss
