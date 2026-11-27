@@ -10,14 +10,11 @@ My personal MuseScore Studio 4 configuration, score style, fonts, paper color, a
 | **Fonts** | `fonts/BeaufortForLoL/` | 10 OpenType (`.otf`) font files covering Light through Heavy + Italics |
 | **Paper Color** | `#f8f4e8` | Warm off-white on-screen page background (`RGB 248, 244, 232`) |
 | **Default Sounds** | `MuseSounds` | High-quality orchestral/instrument libraries installed via Muse Hub |
-| **Config Reference** | `config/MuseScore4.ini.example` | Sanitized Windows `.ini` snippet for optional manual merging |
 
 ## Repository Structure
 
 ```text
 musescore-template/
-├── config/
-│   └── MuseScore4.ini.example   # Sanitized Windows config reference
 ├── fonts/
 │   └── BeaufortForLoL/          # Beaufort for LOL (.otf) font family
 ├── styles/
@@ -97,28 +94,6 @@ First, copy `styles/style.mss` into your MuseScore Styles folder so it stays ava
 6. Check **Set as default for new scores** and click **OK**.
 
 *(To switch an already-created score from MS Basic to MuseSounds, open the score, go to **View → Playback setup**, select **MuseSounds**, and click **OK**.)*
-
----
-
-## Exporting & Sharing MuseScore Application Config
-
-MuseScore Studio does **not** have a built-in one-click "Export/Import Preferences" feature, and its application preferences are stored differently per operating system:
-
-| Platform | Main Preferences File | Local Data (Workspaces, Shortcuts, Extensions) |
-| --- | --- | --- |
-| **Windows** | `%APPDATA%\MuseScore\MuseScore4.ini` | `%LOCALAPPDATA%\MuseScore\MuseScore4\` |
-| **macOS** | `~/Library/Preferences/org.musescore.MuseScore4.plist` | `~/Library/Application Support/MuseScore/MuseScore4/` |
-
-### Why Raw Config Files Aren't Shared Directly
-- **Personal / machine-specific data:** `MuseScore4.ini` includes a unique `[cloud] clientId`, your recent score directory paths, hardcoded absolute paths to `style.mss`, and window geometries tied to your monitor layout.
-- **Not cross-platform:** Windows uses a plain-text `.ini` file, while macOS uses a system-cached `.plist` file (`cfprefsd`), so a Windows `.ini` cannot be dropped onto macOS.
-
-### Optional: Merging Preferences Directly on Windows
-If you're on **Windows** and prefer editing the config file instead of clicking through steps 2–4:
-1. **Quit MuseScore Studio completely** (it overwrites `MuseScore4.ini` on exit).
-2. Open `%APPDATA%\MuseScore\MuseScore4.ini` in a text editor.
-3. Merge the `[ui]`, `[playback]`, and `[engraving]` entries from [`config/MuseScore4.ini.example`](config/MuseScore4.ini.example), replacing `<PATH_TO_STYLES_DIR>` with the forward-slash path to where you placed `style.mss`.
-4. Save and relaunch MuseScore Studio.
 
 ---
 
